@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Arial, sans-serif">
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="600" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="#111827">Arquitetura — Serverless com S3, SNS, SQS e Lambda</text>
+  <text x="600" y="74" text-anchor="middle" font-size="16" fill="#4b5563">Diagrama original: upload no S3 dispara fan-out para processamento de imagens</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#374151" />
+    </marker>
+  </defs>
+
+  <!-- S3 ingest -->
+  <rect x="40" y="230" width="200" height="140" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="140" y="270" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">Amazon S3</text>
+  <text x="140" y="298" text-anchor="middle" font-size="13" fill="#374151">Bucket ingest/</text>
+  <text x="140" y="320" text-anchor="middle" font-size="12" fill="#6b7280">Evento: ObjectCreated</text>
+  <text x="140" y="340" text-anchor="middle" font-size="12" fill="#6b7280">Filtro: .jpg</text>
+
+  <!-- SNS -->
+  <rect x="300" y="245" width="190" height="110" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="395" y="285" text-anchor="middle" font-size="20" font-weight="700" fill="#c2410c">Amazon SNS</text>
+  <text x="395" y="312" text-anchor="middle" font-size="13" fill="#374151">resize-image-topic</text>
+  <text x="395" y="334" text-anchor="middle" font-size="12" fill="#6b7280">Fan-out</text>
+
+  <!-- Queues -->
+  <rect x="550" y="120" width="190" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="645" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">thumbnail-queue</text>
+  <text x="645" y="176" text-anchor="middle" font-size="12" fill="#374151">Amazon SQS</text>
+
+  <rect x="550" y="260" width="190" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="645" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">web-queue</text>
+  <text x="645" y="316" text-anchor="middle" font-size="12" fill="#374151">Amazon SQS</text>
+
+  <rect x="550" y="400" width="190" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="645" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">mobile-queue</text>
+  <text x="645" y="456" text-anchor="middle" font-size="12" fill="#374151">Amazon SQS</text>
+
+  <!-- Lambdas -->
+  <rect x="800" y="120" width="180" height="80" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="890" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">CreateThumbnail</text>
+  <text x="890" y="176" text-anchor="middle" font-size="12" fill="#374151">AWS Lambda</text>
+
+  <rect x="800" y="260" width="180" height="80" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="890" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">CreateWebImage</text>
+  <text x="890" y="316" text-anchor="middle" font-size="12" fill="#374151">AWS Lambda</text>
+
+  <rect x="800" y="400" width="180" height="80" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="890" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">CreateMobileImage</text>
+  <text x="890" y="456" text-anchor="middle" font-size="12" fill="#374151">AWS Lambda</text>
+
+  <!-- Output S3 -->
+  <rect x="1030" y="170" width="140" height="260" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="1100" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">S3 Output</text>
+  <text x="1100" y="250" text-anchor="middle" font-size="13" fill="#374151">thumbnail/</text>
+  <text x="1100" y="290" text-anchor="middle" font-size="13" fill="#374151">web/</text>
+  <text x="1100" y="330" text-anchor="middle" font-size="13" fill="#374151">mobile/</text>
+  <text x="1100" y="380" text-anchor="middle" font-size="12" fill="#6b7280">Imagens</text>
+  <text x="1100" y="398" text-anchor="middle" font-size="12" fill="#6b7280">redimensionadas</text>
+
+  <!-- CloudWatch -->
+  <rect x="800" y="520" width="180" height="55" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="890" y="553" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">CloudWatch Logs</text>
+
+  <!-- Arrows -->
+  <line x1="240" y1="300" x2="300" y2="300" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="280" x2="550" y2="160" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="300" x2="550" y2="300" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="320" x2="550" y2="440" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <line x1="740" y1="160" x2="800" y2="160" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="740" y1="300" x2="800" y2="300" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="740" y1="440" x2="800" y2="440" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <line x1="980" y1="160" x2="1030" y2="250" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="980" y1="300" x2="1030" y2="300" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="980" y1="440" x2="1030" y2="350" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <line x1="890" y1="480" x2="890" y2="520" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="890" y1="340" x2="920" y2="520" stroke="#374151" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="890" y1="200" x2="860" y2="520" stroke="#374151" stroke-width="1.2" stroke-dasharray="4 3"/>
+</svg>
