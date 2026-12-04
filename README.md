@@ -154,3 +154,7 @@ Passos por função:
 ## Créditos
 
 Atividade prática de treinamento em AWS realizada como parte do meu aprendizado. Este repositório é um registro pessoal de estudo, escrito com minhas próprias palavras, sem reproduzir conteúdo protegido do material original.
+
+---
+
+**Data da atividade:** 06 de outubro de 2026.
